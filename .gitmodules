@@ -1,0 +1,3 @@
+[submodule "notareum-ts-sdk"]
+	path = notareum-ts-sdk
+	url = ../notareum-ts-sdk
