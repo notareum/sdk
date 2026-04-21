@@ -58,4 +58,4 @@ Each language SDK is a standalone repository maintained under the [notareum](htt
 
 ## License
 
-BUSL-1.1. See individual SDK repositories for details.
+MIT. See individual SDK repositories for details.
