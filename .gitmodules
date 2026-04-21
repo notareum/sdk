@@ -1,3 +1,6 @@
 [submodule "notareum-ts-sdk"]
 	path = notareum-ts-sdk
 	url = ../notareum-ts-sdk
+[submodule "notareum-py-sdk"]
+	path = notareum-py-sdk
+	url = ../notareum-py-sdk
