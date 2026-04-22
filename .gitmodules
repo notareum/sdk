@@ -6,4 +6,4 @@
 	url = ../notareum-py-sdk
 [submodule "notareum-rs-sdk"]
 	path = notareum-rs-sdk
-	url = file:///Users/zaghadon/projects/notareum/notareum-rs-sdk
+	url = ../notareum-rs-sdk
