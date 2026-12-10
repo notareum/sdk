@@ -4,20 +4,29 @@ Official SDK ecosystem for the [Notareum Protocol](https://notareum.com) — dec
 
 ## Language SDKs
 
-| SDK | Package | Language | Status |
-|---|---|---|---|
-| [notareum-ts-sdk](./notareum-ts-sdk/) | `@notareum/sdk` (npm) | TypeScript | Active |
-| [notareum-py-sdk](./notareum-py-sdk/) | `notareum` (PyPI) | Python ≥ 3.10 | Active |
-| [notareum-rs-sdk](./notareum-rs-sdk/) | `notareum-sdk` (crates.io) | Rust | Active |
+| SDK | Package | Language | Version | Protocol |
+|---|---|---|---|---|
+| [notareum-ts-sdk](./notareum-ts-sdk/) | `@notareum/sdk` (npm) | TypeScript | 2.0.0 | v1.1 |
+| [notareum-py-sdk](./notareum-py-sdk/) | `notareum` (PyPI) | Python ≥ 3.10 | 0.1.0 | v1.0 |
+| [notareum-rs-sdk](./notareum-rs-sdk/) | `notareum` (crates.io) | Rust | 0.1.0 | v1.0 |
 
-All three SDKs expose the same surface area across the Notareum protocol:
+The SDKs are not at the same protocol version. The TypeScript SDK implements protocol v1.1. The Python and Rust SDKs still implement v1.0.
 
-- `.nota` file builder, signer, parser, and verifier
-- Resource registry (`registerResource`, quorum queries, status)
-- Verification engine (request, fulfill, validator attestation)
-- Validator staking (stake, unstake, rewards, slashing)
-- Governance via veNOTA (lock, vote, delegate)
-- Fee manager and access manager helpers
+The two versions do not interoperate:
+
+- **v1.0.** A `.nota` file is a JSON document. The issuer signs it with EIP-191 and registers the resource with `register()`. Verification is requested by `resourceId`.
+- **v1.1.** A `.nota` file is a binary container that exists only once its content has been minted through the registry. The issuer signs the content as EIP-712 typed data, and the digest is the file's `notaId`. Verification is requested by `notaId`.
+
+A v1.0 parser cannot read a v1.1 file, and a v1.0 document is not a valid v1.1 file. The TypeScript SDK can import a v1.0 document as a draft and mint it.
+
+Every SDK exposes the same six client modules, with the calls of the protocol version it implements:
+
+- `nota`: `.nota` files. Compose, sign, mint, read and verify in v1.1. Build, sign, parse and validate in v1.0.
+- `registry`: the on-chain registry. Minting and file records in v1.1. Resource registration in v1.0.
+- `verification`: verification requests and validator attestations.
+- `staking`: validator stake and unstake.
+- `governance`: veNOTA locks and voting power.
+- `fee`: protocol fee queries.
 
 ## Quick Start
 
