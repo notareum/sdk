@@ -71,10 +71,11 @@ await ntm.governance.createLock(1_000n * 10n ** 18n, 365n * 24n * 3600n);
 
 See [notareum-ts-sdk/](./notareum-ts-sdk/) for full documentation, including the mint flow step by step and migrating from 1.x.
 
-### Python
+### Python (protocol v1.0)
 
 ```python
 from notareum import Notareum
+from notareum.core import VerificationLevel
 
 ntm = Notareum(
     provider=w3,           # web3.py Web3 instance
@@ -93,11 +94,12 @@ ntm = Notareum(
 
 nota = ntm.nota.create(
     type="address", chain_id=1, chain_name="ethereum", identifier="0x..."
-).sign(account)
+).sign(private_key)
 
 ntm.registry.register_resource(0, 1, "0x...", b"\x00" * 32)
-ntm.verification.request(resource_id, 0)
+ntm.verification.request_verification(resource_id, VerificationLevel.BASIC)
 ntm.staking.stake(10_000 * 10**18)
+ntm.governance.lock(1_000 * 10**18, 365 * 24 * 3600)
 ```
 
 See [notareum-py-sdk/](./notareum-py-sdk/) for full documentation.
