@@ -104,25 +104,39 @@ ntm.governance.lock(1_000 * 10**18, 365 * 24 * 3600)
 
 See [notareum-py-sdk/](./notareum-py-sdk/) for full documentation.
 
-### Rust
+### Rust (protocol v1.0)
 
 ```rust
-use notareum_sdk::{Notareum, Contracts};
+use std::sync::Arc;
 
-let ntm = Notareum::new(provider, signer, Contracts {
-    nota_token: "0x...".parse()?,
-    ve_nota: "0x...".parse()?,
-    validator_staking: "0x...".parse()?,
-    nota_registry: "0x...".parse()?,
-    verification_engine: "0x...".parse()?,
-    slashing_manager: "0x...".parse()?,
-    fee_manager: "0x...".parse()?,
-    access_manager: "0x...".parse()?,
+use ethers::providers::{Http, Provider};
+use ethers::signers::LocalWallet;
+use ethers::types::U256;
+use notareum::core::verification::VerificationLevel;
+use notareum::{ClientConfig, ContractAddresses, Notareum};
+
+let provider = Arc::new(Provider::<Http>::try_from(rpc_url)?);
+let signer: LocalWallet = private_key.parse()?;
+
+let ntm = Notareum::new(ClientConfig {
+    provider,
+    signer: Some(signer), // None for read-only use
+    contracts: ContractAddresses {
+        nota_token: "0x...".into(),
+        ve_nota: "0x...".into(),
+        validator_staking: "0x...".into(),
+        nota_registry: "0x...".into(),
+        verification_engine: "0x...".into(),
+        slashing_manager: "0x...".into(),
+        fee_manager: "0x...".into(),
+        access_manager: "0x...".into(),
+    },
 })?;
 
-ntm.registry().register_resource(0, 1u64.into(), addr, [0u8; 32]).await?;
-ntm.verification().request(resource_id, 0).await?;
-ntm.staking().stake(U256::from(10_000u64) * U256::exp10(18)).await?;
+// proof_hash and resource_id are 32-byte hex strings.
+ntm.registry.register_resource(0, 1, "0x...", proof_hash, "").await?;
+ntm.verification.request_verification(resource_id, VerificationLevel::Basic).await?;
+ntm.staking.stake(U256::from(10_000u64) * U256::exp10(18)).await?;
 ```
 
 See [notareum-rs-sdk/](./notareum-rs-sdk/) for full documentation.
