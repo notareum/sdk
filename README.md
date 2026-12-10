@@ -147,9 +147,9 @@ Each language SDK is a standalone repository maintained under the [notareum](htt
 
 Shared design principles across SDKs:
 
-- **Parity.** Every SDK implements the same client modules (`nota`, `registry`, `verification`, `staking`, `governance`, `fee`).
-- **ABI-driven.** Contract bindings are generated from the canonical ABIs in each SDK's `abi/` directory.
-- **Deterministic `.nota` files.** Hashing, signing, and serialization are bit-for-bit compatible across TypeScript, Python, and Rust.
+- **Parity.** Every SDK implements the same client modules (`nota`, `registry`, `verification`, `staking`, `governance`, `fee`). Method names follow the protocol version each SDK implements.
+- **ABI-driven.** Contract bindings come from the ABIs bundled with each SDK, which match the contracts of its protocol version.
+- **Deterministic `.nota` files.** Within a protocol version, hashing, signing and serialization are meant to produce the same bytes in every language. Files do not cross versions: the Python and Rust SDKs read and write v1.0 documents, and the TypeScript SDK reads and writes v1.1 files.
 
 ## License
 
